@@ -166,6 +166,10 @@ def to_image(arr): return Image.fromarray((np.clip(arr, 0, 1) * 255).astype(np.u
 
 def save_sizes(img, outdir, name, widths=(400, 600, 800, 1200), q=68):
     os.makedirs(outdir, exist_ok=True)
+    from PIL import ImageFilter
     for w in widths:
         h = round(img.height * w / img.width)
-        img.resize((w, h), Image.LANCZOS).save(os.path.join(outdir, f"{name}-{w}.webp"), "WEBP", quality=q, method=6)
+        r = img.resize((w, h), Image.LANCZOS)
+        if w < img.width:  # the paper grain is per-pixel; soften it a touch on smaller sizes so WebP stays light
+            r = r.filter(ImageFilter.GaussianBlur(0.45))
+        r.save(os.path.join(outdir, f"{name}-{w}.webp"), "WEBP", quality=q if w >= img.width else 62, method=6)
