@@ -104,15 +104,15 @@ def lake_effect_kraken(seed=21):
     title, _ = text_path("Shrikhand-Regular.ttf", "LAKE EFFECT", 600, 1462, 112, "middle")
     ko = raster(tents + moon + beam, W, H)
     layers = [
-        ("blue", np.clip(sky_blue * .85 - ko * 2, 0, 1), {"ht": True, "cell": 12, "angle": 45}),
-        ("blue", snow + waves_b + knock(tents), {}),
+        ("blue", np.clip(sky_blue * .85 - ko * 2, 0, 1) * (np.arange(H) < 1330)[:, None], {"ht": True, "cell": 12, "angle": 45}),
+        ("blue", snow + waves_b + knock(tents) + rect(0, 1335, W, 170, "#fff"), {}),
         ("yellow", moon + moon_k + beam, {}),
         ("fpink", waves_p + tents + rect(0, 1345, W, 160, "#fff"), {}),
         ("yellow", tents_hi + rect(0, 1345, W, 160, "#fff"), {"density": .85}),
-        ("black", ol(tents, 8) + path(ship) + light, {"misreg": 3}),
+        ("black", ol(tents, 8) + path(ship) + light + rect(0, 1335, W, 170, "#fff"), {"misreg": 3}),
         ("black", rect(0, 1340, W, 160) + path(title, "#fff"), {"misreg": 0}),
         ("yellow", path(title), {"misreg": 4}),
-        ("fpink", path(title), {"misreg": 0, "density": .5}),
+        ("fpink", path(title), {"misreg": 0, "density": .35}),
     ]
     return to_image(riso(layers, W, H, seed))
 
