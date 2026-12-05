@@ -396,12 +396,12 @@ def build_products():
 
 def build_commissions():
     rows = [
-        ["Tarot-card pet portrait", "Acrylic on panel, 11 × 14 in. Your animal as the card it was born to be", "~$450", "6 to 8 weeks"],
-        ["Human tarot card", "Same thing, but a person. Exes cost double", "~$550", "6 to 8 weeks"],
-        ["Gig poster design", "Lettering, art and a print-ready file. I can riso the run too", "~$350", "3 to 4 weeks"],
-        ["Album or demo cover", "Square art, 3000 px file plus a small print for you", "~$600", "4 to 6 weeks"],
-        ["Shop sign or patch design", "Logo-ish art for your bar, shop, team or bowling league", "~$400", "4 weeks"],
-        ["Big painting", "Up to 24 × 30 in, anything within reason", "~$1,600", "10 to 12 weeks"],
+        ["Tarot-card pet portrait", "Acrylic on panel, 11 × 14 in. Your animal as the card it was born to be", "$450", "6 to 8 weeks"],
+        ["Human tarot card", "Same thing, but a person. Exes cost double", "$550", "6 to 8 weeks"],
+        ["Gig poster design", "Lettering, art and a print-ready file. I can riso the run too", "$350", "3 to 4 weeks"],
+        ["Album or demo cover", "Square art, 3000 px file plus a small print for you", "$600", "4 to 6 weeks"],
+        ["Shop sign or patch design", "Logo-ish art for your bar, shop, team or bowling league", "$400", "4 weeks"],
+        ["Big painting", "Up to 24 × 30 in, anything within reason", "$1,600", "10 to 12 weeks"],
     ]
     body = f'''<section class="band band--tentacles" aria-labelledby="com-h">
 <div class="container grid">
@@ -467,13 +467,18 @@ def build_commissions():
          "commissions.html", body)
 
 def build_shows():
-    body = f'''<section class="band band--flames band--tall" aria-labelledby="shows-h">
-<div class="container">
-<div class="panel panel--ink" style="margin-bottom:var(--space-6)">
+    body = f'''<section class="band band--flames" aria-labelledby="shows-h">
+<div class="container grid">
+<div class="span-7 panel panel--ink">
 <p class="kicker">Shows and markets</p>
 <h1 id="shows-h">Shows</h1>
 <p class="lede">Where I'll be with a folding table, a possum flag and too many prints. Times are local, Central.</p>
 </div>
+</div>
+</section>
+{rip()}
+<section class="band band--night" aria-label="Show dates">
+<div class="container">
 <div class="group-head"><h2 id="upcoming" data-link-target="Upcoming shows, Where I'll be next">Upcoming</h2><p>Winter and spring 2026 to 2027.</p></div>
 <ul class="shows">
 {show_li("Dec 2026", "12", "Sat", "Krampus Night Market", "VFW Post 6013 hall, 220 Depot St, Kettle Junction. 4 to 10 pm. Table 14, by the pierogi.", "Holiday prints, the new sticker pack, mini paintings under $100.")}
@@ -552,9 +557,9 @@ def build_faq():
 <div class="span-6 panel">
 <h2 id="shipping">Shipping</h2>
 {table(["What", "How it ships", "~US cost"], [
-    ["Stickers and patches", "Rigid envelope, USPS First-Class", "~$4"],
-    ["Prints and posters", "Flat between chipboard, or rolled in a tube", "~$8"],
-    ["Framed prints", "Boxed with corner guards", "~$24"],
+    ["Stickers and patches", "Rigid envelope, USPS First-Class", "$4"],
+    ["Prints and posters", "Flat between chipboard, or rolled in a tube", "$8"],
+    ["Framed prints", "Boxed with corner guards", "$24"],
     ["Originals", "Crated, insured, signature on delivery", "Quoted"],
 ])}
 <p style="margin-top:var(--space-4)">Orders go out Tuesdays and Fridays. You get tracking by email. Canada and the UK are $22 for prints; elsewhere, ask first. Customs fees are on the buyer, sorry, I don't make the rules.</p>
