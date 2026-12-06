@@ -193,9 +193,10 @@ def table(head, rows, caption="", stack=True):
     cap = f"<caption>{caption}</caption>" if caption else ""
     return f'<div class="table-wrap"><table class="{"stack" if stack else ""}">{cap}<thead><tr>{th}</tr></thead><tbody>{"".join(body)}</tbody></table></div>'
 
-def split(kicker, h2, intro, hid=None, tag="h2"):
+def split(kicker, h2, intro, hid=None, tag="h2", banner=False):
     idattr = f' id="{hid}"' if hid else ""
-    return (f'<div class="split-head" data-split-head><div class="split-head__title"><p class="kicker">{kicker}</p>'
+    cls = "split-head split-head--banner" if banner else "split-head"
+    return (f'<div class="{cls}" data-split-head><div class="split-head__title"><p class="kicker">{kicker}</p>'
             f'<{tag}{idattr}>{h2}</{tag}></div><p class="split-head__intro">{intro}</p></div>')
 
 # ================= pages =================
@@ -226,7 +227,7 @@ def build_home():
 <section class="band band--night" aria-labelledby="new-h">
 <div class="container">
 <div class="panel panel--yolk" style="margin-bottom:var(--space-6)">
-{split("New this month", "Fresh off the drying rack", "Four things that came out of the studio since Halloween. The prints are signed in pencil, which I am told is the classy way.", "new-h")}
+{split("New this month", "Fresh off the drying rack", "New paintings and signed prints from the studio.", "new-h", banner=True)}
 </div>
 <ul class="cards">{new4}</ul>
 </div>
@@ -235,7 +236,7 @@ def build_home():
 <section class="band band--checkmelt" aria-labelledby="bins-h">
 <div class="container">
 <div class="panel" style="margin-bottom:var(--space-6)">
-{split("The shop", "Dig through the bins", "Everything is sorted the way it is at a record store: badly, but with love. Pick a bin.", "bins-h")}
+{split("The shop", "Dig through the bins", "Originals, prints, gig posters, and stickers, grouped by type.", "bins-h", banner=True)}
 </div>
 <ul class="bins">{bins}</ul>
 </div>
@@ -257,7 +258,7 @@ def build_home():
 <section class="band band--flames" aria-labelledby="shows-h">
 <div class="container">
 <div class="panel panel--ink" style="margin-bottom:var(--space-6)">
-{split("Shows and markets", "Come see it in person", "I'm the table with the possum flag. Bring cash for stickers, cards are fine for the big stuff.", "shows-h")}
+{split("Shows and markets", "Come see it in person", "Upcoming markets and openings. Cash for stickers, cards for larger work.", "shows-h", banner=True)}
 </div>
 <ul class="shows">
 {show_li("Dec", "12", "Sat", "Krampus Night Market", "VFW Post 6013 hall, Kettle Junction. 4 to 10 pm. Table 14, by the pierogi.", "Holiday prints, the new sticker pack, and one painting I'm nervous about.")}

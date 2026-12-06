@@ -145,6 +145,57 @@ p:last-child, ul:last-child, ol:last-child, dl:last-child { margin-bottom: 0; }
 .split-head__intro { grid-column: 7 / span 6; margin: 0; font-size: var(--text-lg); line-height: var(--lh-lg); }
 @media (max-width: 900px) { .split-head { display: block; } .split-head__intro { margin-top: var(--space-4); } }
 
+/* Homepage section intros: centered poster lettering, not body text */
+.split-head--banner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-5);
+  min-height: clamp(9rem, 24vw, 13rem);
+  margin-bottom: 0;
+}
+.split-head--banner .split-head__title { grid-column: auto; width: 100%; }
+.split-head--banner .split-head__title .kicker { margin-bottom: var(--space-3); }
+.split-head--banner .split-head__title h2 { margin: 0; }
+.split-head--banner .split-head__intro {
+  grid-column: auto;
+  margin: 0;
+  width: 100%;
+  max-width: 34rem;
+  padding: var(--space-4) var(--space-5);
+  font: 400 clamp(1.35rem, 2.8vw + .6rem, 2.1rem)/1.2 var(--display);
+  letter-spacing: -.01em;
+  text-wrap: balance;
+  text-align: center;
+  background: var(--ink);
+  color: var(--yolk);
+  border: var(--border) solid var(--ink);
+  box-shadow: 6px 6px 0 var(--hot);
+}
+.panel--ink .split-head--banner .split-head__intro {
+  background: var(--yolk);
+  color: var(--ink);
+  border-color: var(--yolk);
+  box-shadow: 6px 6px 0 var(--pink);
+}
+.panel--yolk .split-head--banner .split-head__intro {
+  background: var(--ink);
+  color: var(--yolk);
+  box-shadow: 6px 6px 0 var(--hot);
+}
+@media (max-width: 900px) {
+  .split-head--banner { gap: var(--space-4); min-height: clamp(7.5rem, 28vw, 10rem); }
+  .split-head--banner .split-head__intro {
+    margin-top: 0;
+    font-size: clamp(1.2rem, 5.2vw, 1.65rem);
+    padding: var(--space-3) var(--space-4);
+    box-shadow: 5px 5px 0 var(--hot);
+  }
+  .panel--ink .split-head--banner .split-head__intro { box-shadow: 5px 5px 0 var(--pink); }
+}
+
 /* ---- hero ---- */
 .hero { padding-block: clamp(var(--space-7), 8vw, var(--space-9)); }
 .hero .grid { align-items: center; }
